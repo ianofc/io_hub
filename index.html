@@ -1,88 +1,151 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IO Santos Group | O Sistema do Teu Legado</title>
-    <style>
-        :root {
-            --bg-color: #1A0B2E;
-            --text-color: #FFFFFF;
-            --accent-color: #00F0FF;
-            --card-bg: #2D1B4E;
-        }
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: 'Inter', sans-serif;
-            margin: 0;
-            padding: 0;
-            text-align: center;
-        }
-        .hero {
-            padding: 100px 20px;
-            background: radial-gradient(circle at center, #2D1B4E 0%, #1A0B2E 100%);
-        }
-        h1 { font-size: 3rem; margin-bottom: 10px; }
-        h2 { color: #ccc; font-weight: 300; font-size: 1.2rem; max-width: 600px; margin: 0 auto 40px; }
-        .btn-main {
-            background-color: var(--accent-color);
-            color: var(--bg-color);
-            padding: 15px 40px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 1.2rem;
-            border-radius: 5px;
-            box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
-            transition: transform 0.2s;
-        }
-        .btn-main:hover { transform: scale(1.05); }
-        .products {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 20px;
-            padding: 50px 20px;
-        }
-        .card {
-            background: var(--card-bg);
-            padding: 30px;
-            border-radius: 10px;
-            width: 300px;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-        .card h3 { color: var(--accent-color); }
-        .footer { padding: 50px; font-size: 0.8rem; opacity: 0.6; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IO Hub — Central de Projetos Estilo Netflix · Aurora Glass</title>
+  <link rel="stylesheet" href="css/hub.css" />
 </head>
 <body>
-
-    <section class="hero">
-        <h1>O SISTEMA OPERATIVO DO TEU LEGADO</h1>
-        <h2>Um Login. Três Mundos. A plataforma onde a tua criação se torna imortal.</h2>
-        <br>
-        <a href="/register" class="btn-main">CRIAR O MEU IO ID</a>
-    </section>
-
-    <section class="products">
-        <div class="card">
-            <h3>🧠 CORTEX LUMINA</h3>
-            <p>Gestão Educacional com Inteligência Artificial para quem forma líderes.</p>
-        </div>
-        <div class="card">
-            <h3>🧬 IO LIFE</h3>
-            <p>A rede social focada em propósito, criação e comunidades de elite.</p>
-        </div>
-        <div class="card">
-            <h3>⚔️ HORTUS INNOCENTIAE</h3>
-            <p>Um mundo virtual de sobrevivência, estratégia e construção de impérios.</p>
-        </div>
-    </section>
-
-    <div class="footer">
-        <p>IO SANTOS GROUP &copy; 2025</p>
-        <p>Faith. Future. Fiction. Reality.</p>
+  <header class="topbar glass">
+    <div class="brand">
+      <div class="brand-logo">IO</div>
+      <div>
+        <strong>IO HUB</strong>
+        <span>Central Penta-Spec · 1-Clique</span>
+      </div>
     </div>
 
+    <div class="search-wrap">
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="Buscar entre projetos locais, GitHub (ianofc) ou os 92 projetos..."
+        aria-label="Buscar projetos"
+      />
+    </div>
+
+    <div class="topbar-status">
+      <span id="modeBadge" class="pill pill-info">Conectando...</span>
+      <span id="keyBadge" class="pill pill-neutral">API Key: ...</span>
+      <button id="refreshBtn" type="button" class="btn btn-outline">Atualizar GitHub</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- Hero Billboard estilo Netflix (Aurora Glass Light Mode) -->
+    <section class="hero glass">
+      <div class="hero-content">
+        <div class="hero-tags">
+          <span class="pill pill-amber">DESTAQUE IO SANTOS</span>
+          <span class="pill pill-emerald">FASES 1–6 CONCLUÍDAS</span>
+          <span class="pill pill-info">100% NODE.JS / TYPESCRIPT</span>
+        </div>
+        <h1>Hemera OS — Ecossistema Educacional Unificado</h1>
+        <p>
+          Gerencie todos os seus projetos locais, seus 52 repositórios no GitHub e o catálogo completo de
+          <strong>92 projetos divididos em 4 níveis de complexidade</strong>. Clique em qualquer card para acionar
+          <strong>IRIS Scan</strong>, <strong>ZIOS Plan</strong>, <strong>Construtor Auto-Fix</strong>,
+          <strong>Heimdall Audit</strong> ou <strong>Rollback</strong> em 1 clique.
+        </p>
+        <div class="hero-actions">
+          <button id="heroOpenHemera" type="button" class="btn btn-primary">Abrir Painel do Hemera OS</button>
+          <button id="heroAuditHemera" type="button" class="btn btn-emerald">Heimdall Audit 1-Clique</button>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-tile">
+          <strong id="statLocal">0</strong>
+          <span>Projetos Locais</span>
+        </div>
+        <div class="stat-tile">
+          <strong id="statGithub">0</strong>
+          <span>Repos GitHub</span>
+        </div>
+        <div class="stat-tile">
+          <strong id="statCatalog">92</strong>
+          <span>Catálogo Mapeado</span>
+        </div>
+        <div class="stat-tile">
+          <strong>4</strong>
+          <span>Agentes Penta-Spec</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filtros rápidos -->
+    <nav class="filter-bar" aria-label="Filtrar fileiras">
+      <button class="chip active" data-filter="all">Todos</button>
+      <button class="chip" data-filter="local">Locais (VSCODE)</button>
+      <button class="chip" data-filter="github">GitHub (ianofc)</button>
+      <button class="chip" data-filter="level-4">Nível 4 · Especialista (12)</button>
+      <button class="chip" data-filter="level-3">Nível 3 · Avançado (27)</button>
+      <button class="chip" data-filter="level-2">Nível 2 · Intermediário (33)</button>
+      <button class="chip" data-filter="level-1">Nível 1 · Iniciante (20)</button>
+    </nav>
+
+    <!-- Fileiras estilo Netflix renderizadas dinamicamente -->
+    <div id="rowsContainer" class="rows-container"></div>
+  </main>
+
+  <!-- Modal de Ferramentas 1-Clique Penta-Spec -->
+  <div id="toolModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel glass">
+      <div class="modal-header">
+        <div>
+          <div id="modalBadges" class="hero-tags"></div>
+          <h2 id="modalTitle">Projeto</h2>
+          <p id="modalTarget" class="modal-target"></p>
+        </div>
+        <button id="closeModalBtn" type="button" class="btn-close" aria-label="Fechar">×</button>
+      </div>
+
+      <p id="modalDescription" class="modal-desc"></p>
+
+      <div class="tool-grid">
+        <div class="tool-box">
+          <h3>1. IRIS · Scanner & Contrato</h3>
+          <p>Lê a árvore real (local ou GitHub) e gera <code>PROJECT_SPEC.md</code>.</p>
+          <button id="btnScan" type="button" class="btn btn-primary full">Executar IRIS Scan</button>
+        </div>
+
+        <div class="tool-box">
+          <h3>2. ZIOS · Plano Atômico</h3>
+          <input id="planGoalInput" type="text" placeholder="Meta em 1 frase (ex.: Criar mural isolado por turma)" />
+          <button id="btnPlan" type="button" class="btn btn-teal full">Gerar MVP_PLAN.md</button>
+        </div>
+
+        <div class="tool-box">
+          <h3>3. Construtor · Loop Auto-Fix</h3>
+          <div class="inline-inputs">
+            <input id="runTaskInput" type="number" min="1" value="1" aria-label="Tarefa" />
+            <input id="runRetriesInput" type="number" min="0" max="5" value="2" aria-label="Retries" />
+          </div>
+          <button id="btnRun" type="button" class="btn btn-amber full">Build + Audit + Auto-Fix</button>
+        </div>
+
+        <div class="tool-box">
+          <h3>4. Heimdall · Auditoria & Rollback</h3>
+          <p>Auditoria estática instantânea (funciona sem API key) ou reversão segura.</p>
+          <div class="inline-actions">
+            <button id="btnAudit" type="button" class="btn btn-emerald">Audit Estático</button>
+            <button id="btnRollback" type="button" class="btn btn-rose">Rollback</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="modalStatus" class="status-banner">Selecione uma ferramenta acima para executar com 1 clique.</div>
+
+      <div class="preview-tabs">
+        <button type="button" class="tab-btn active" data-tab="output">Saída / Auditoria</button>
+        <button type="button" class="tab-btn" data-tab="spec">PROJECT_SPEC.md</button>
+        <button type="button" class="tab-btn" data-tab="plan">MVP_PLAN.md</button>
+      </div>
+      <pre id="modalOutput" class="code-output">(Aguardando ação...)</pre>
+    </div>
+  </div>
+
+  <script src="js/hub.js"></script>
 </body>
 </html>

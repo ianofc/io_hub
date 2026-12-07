@@ -1,0 +1,922 @@
+[
+  {
+    "id": 1,
+    "title": "Gerador de Resumos com Flask e OpenAI API",
+    "level": 2,
+    "level_label": "Intermediário · CRUD & Gestão",
+    "category": "IA / Produtividade",
+    "stack": "Python (Flask) + OpenAI/Gemini API + PyPDF",
+    "description": "Aplicação web já iniciada localmente que recebe textos longos, artigos ou PDFs e sintetiza resumos estruturados em tópicos, mapas conceituais ou fichas de revisão usando LLMs. Permite escolher nível de concisão (executivo, didático ou detalhado), controla limite de tokens por requisição e salva histórico de resumos gerados.",
+    "repo_hint": "repositório local: gerador_resumos-main"
+  },
+  {
+    "id": 2,
+    "title": "Organizador de Tarefas com integração ao Google Calendar",
+    "level": 2,
+    "level_label": "Intermediário · CRUD & Gestão",
+    "category": "Produtividade",
+    "stack": "Node/TS ou Flask + Google Calendar API (OAuth 2.0)",
+    "description": "Gerenciador de tarefas com prioridades, prazos e listas por projeto que sincroniza bidirecionalmente prazos importantes como eventos no Google Calendar do usuário. Garante lembretes nativos no celular, evita sobreposição de horários e mantém tokens OAuth renovados com segurança.",
+    "repo_hint": null
+  },
+  {
+    "id": 3,
+    "title": "Conversor de Moedas com API pública de câmbio",
+    "level": 1,
+    "level_label": "Iniciante · Micro-Utilitários",
+    "category": "Finanças / Utilitário Web",
+    "stack": "React/TS ou Python + ExchangeRate/AwesomeAPI",
+    "description": "Aplicação enxuta voltada para conversão instantânea entre moedas (BRL, USD, EUR, GBP, criptomoedas) consumindo cotações em tempo real via API pública de câmbio com cache local para evitar estourar limites de requisição. Inclui inversão rápida de par de moedas, histórico de variações dos últimos 7 dias em mini-gráfico e modo offline usando a última cotação salva.",
+    "repo_hint": null
+  },
+  {
+    "id": 4,
+    "title": "Jogo de Cartas Bíblico inspirado em Yu-Gi-Oh",
+    "level": 4,
+    "level_label": "Especialista · IA, IoT & Jogos",
+    "category": "GameDev / TCG Estratégico",
+    "stack": "TypeScript + Canvas/React + Engine de Regras de Turno + WebSockets",
+    "description": "Trading Card Game completo com deckbuilding, sistema de fases de turno (Compra, Preparação, Ação, Combate, Fim), cartas de Personagens, Milagres/Eventos e Relíquias com efeitos encadeados (*stack/chain*). Inclui IA oponente para modo campanha, balanceamento estatístico de cartas e arquitetura pronta para duelos PvP online.",
+    "repo_hint": null
+  },
+  {
+    "id": 5,
+    "title": "Quiz de Conhecimento com API Open Trivia Database",
+    "level": 1,
+    "level_label": "Iniciante · Micro-Utilitários",
+    "category": "Educação / Entretenimento",
+    "stack": "React/TypeScript + Open Trivia DB API",
+    "description": "Plataforma interativa de perguntas e respostas alimentada dinamicamente pela Open Trivia Database com filtros por categoria, nível de dificuldade e temporizador por questão. O motor embaralha alternativas, calcula pontuação com bônus por sequência de acertos (*combo*), exibe explicação/revisão ao final da rodada e mantém placar local de recordes.",
+    "repo_hint": null
+  },
+  {
+    "id": 6,
+    "title": "Netflix para a Bíblia",
+    "level": 3,
+    "level_label": "Avançado · SaaS & Simulações",
+    "category": "Streaming / Fé / EdTech",
+    "stack": "React/TS + Node/Supabase + Video/HLS Player",
+    "description": "Plataforma visual em carrosséis temáticos (estilo Netflix) organizando séries expositivas, documentários bíblicos, animações infantis e cursos por livro da Bíblia. Possui perfis familiares, \"Continuar assistindo\" com marcação de minuto exato, lista de favoritos e trilha sugerida por tema.",
+    "repo_hint": null
+  },
+  {
+    "id": 7,
+    "title": "Jogo de Aventura Textual baseado em histórias bíblicas",
+    "level": 3,
+    "level_label": "Avançado · SaaS & Simulações",
+    "category": "Jogos Narrativos / Educação",
+    "stack": "TypeScript + Engine de Grafo Narrativo (JSON)",
+    "description": "Ficção interativa com escolhas ramificadas onde o jogador vivencia narrativas como o Êxodo, Davi ou as viagens de Paulo, gerenciando inventário, fé/coragem e consequências históricas. Suporta salvamento de progresso, múltiplos desfechos didáticos e glossário histórico-cultural embutido.",
+    "repo_hint": null
+  },
+  {
+    "id": 8,
+    "title": "Sistema de Gerenciamento de Alunos com Flask e PostgreSQL",
+    "level": 2,
+    "level_label": "Intermediário · CRUD & Gestão",
+    "category": "EdTech / Gestão Escolar",
+    "stack": "Python (Flask) + PostgreSQL + SQLAlchemy",
+    "description": "Base acadêmica construída em múltiplas iterações (`gestao_alunos` 1.15 → 2.0) para cadastro de alunos, matrículas, turmas, notas bimestrais e frequência. Serve como precursor direto do motor escolar consolidado no Hemera OS, oferecendo consulta rápida por matrícula/CPF e emissão de fichas cadastrais.",
+    "repo_hint": "repositórios locais: gestao_alunos"
+  },
+  {
+    "id": 9,
+    "title": "Aplicativo de Notas com Flask",
+    "level": 1,
+    "level_label": "Iniciante · Micro-Utilitários",
+    "category": "Produtividade",
+    "stack": "Python (Flask) + SQLite/SQLAlchemy + Jinja/Tailwind",
+    "description": "Caderno digital rápido desenvolvido em Flask com CRUD completo de anotações, organização por etiquetas coloridas, fixação de notas prioritárias no topo e busca instantânea por palavra-chave. Projetado como base limpa de arquitetura MVC em Flask com suporte a escrita em Markdown e exportação individual em `.txt`/`.md`.",
+    "repo_hint": null
+  },
+  {
+    "id": 10,
+    "title": "Controle de Estoque de Livros",
+    "level": 2,
+    "level_label": "Intermediário · CRUD & Gestão",
+    "category": "Gestão / Biblioteca",
+    "stack": "Node/TS ou Flask + PostgreSQL/SQLite",
+    "description": "Sistema para livrarias, bibliotecas escolares ou acervos pessoais com cadastro por ISBN, autor, editora, gênero, quantidade disponível e registro de entradas, vendas ou empréstimos. Emite alertas automáticos de estoque mínimo, controla prazos de devolução e gera inventário exportável.",
+    "repo_hint": null
+  },
+  {
+    "id": 11,
+    "title": "Agenda de Contatos com API de CEP",
+    "level": 1,
+    "level_label": "Iniciante · Micro-Utilitários",
+    "category": "Utilitário / CRM Pessoal",
+    "stack": "React/TS ou Flask + ViaCEP API",
+    "description": "Agenda estruturada que automatiza o preenchimento de logradouro, bairro, cidade e UF ao digitar o CEP via integração com a API ViaCEP. Permite categorizar contatos (escola, família, clientes IO Santos), filtrar por cidade ou grupo, validar telefone/e-mail e exportar a lista em VCF/CSV.",
+    "repo_hint": null
+  },
+  {
+    "id": 12,
+    "title": "Aplicativo de Gestão Financeira Pessoal",
+    "level": 2,
+    "level_label": "Intermediário · CRUD & Gestão",
+    "category": "Finanças Pessoais",
+    "stack": "React/TS + Node/Supabase + Recharts",
+    "description": "Controle completo de receitas, despesas fixas/variáveis, cartões, metas mensais e categorias personalizadas com dashboard de fluxo de caixa e saldo projetado. Inclui filtros por período, alertas de teto de gastos por categoria e exportação de extrato mensal em CSV/PDF.",
+    "repo_hint": null
+  },
+  {
+    "id": 13,
+    "title": "Sistema de Cadastro de Veículos",
+    "level": 2,
+    "level_label": "Intermediário · CRUD & Gestão",
+    "category": "Gestão / Frotas",
+    "stack": "Node/TS ou Flask + PostgreSQL",
+    "description": "Plataforma para concessionárias ou gestão de frotas controlarem veículos por placa, RENAVAM, chassi, modelo, ano, quilometragem e histórico de manutenções preventivas. Permite anexar documentos (CRLV/seguro), acompanhar alertas de vencimento de IPVA/revisão e filtrar disponibilidade da frota.",
+    "repo_hint": "correlato local: gestao_transportes / fragatransportes"
+  },
+  {
+    "id": 14,
+    "title": "Simulador de Investimentos",
+    "level": 2,
+    "level_label": "Intermediário · CRUD & Gestão",
+    "category": "Finanças / Simulação",
+    "stack": "React/TS + APIs Banco Central (SELIC/CDI/IPCA)",
+    "description": "Comparador inteligente entre modalidades de renda fixa e variável (Poupança, Tesouro Selic, CDB, LCI/LCA e carteira mista) aplicando alíquotas reais da tabela regressiva de Imposto de Renda e inflação estimada. Mostra rendimento líquido real, poder de compra futuro e gráficos comparativos lado a lado.",
+    "repo_hint": null
+  },
+  {
+    "id": 15,
+    "title": "Calculadora Científica Avançada",
+    "level": 1,
+    "level_label": "Iniciante · Micro-Utilitários",
+    "category": "Educação / Matemática",
+    "stack": "HTML/CSS/JS ou React/TS",
+    "description": "Calculadora voltada ao ensino médio e graduação em Matemática/Física, suportando funções trigonométricas (graus e radianos), logaritmos, potências, fatoriais, números complexos, memória de resultados e histórico navegável de expressões. Inclui avaliação segura de expressões matemáticas (sem `eval` inseguro) e atalhos completos de teclado.",
+    "repo_hint": "repositório local: calculator-main"
+  },
+  {
+    "id": 16,
+    "title": "Simulador de Sistema Solar",
+    "level": 3,
+    "level_label": "Avançado · SaaS & Simulações",
+    "category": "Educação / Física & Astronomia",
+    "stack": "React/TS + HTML5 Canvas / Three.js",
+    "description": "Simulação visual interativa dos planetas orbitando o Sol com controle de velocidade temporal, escala de distâncias/tamanhos e cálculo baseado nas Leis de Kepler. Ao clicar em qualquer astro, exibe ficha científica completa (massa, gravidade, período orbital, luas e curiosidades) para uso em aulas de Física.",
+    "repo_hint": null
+  },
+  {
+    "id": 17,
+    "title": "Sistema de Gerenciamento de Tarefas para Escritórios",
+    "level": 2,
+    "level_label": "Intermediário · CRUD & Gestão",
+    "category": "Produtividade B2B",
+    "stack": "React/TS + Node/Supabase",
+    "description": "Quadro Kanban colaborativo (`A Fazer`, `Em Andamento`, `Revisão`, `Concluído`) voltado para pequenas equipes e escritórios com atribuição de responsáveis, comentários por card, anexos e SLA de entrega. Entrega visão semanal de carga por colaborador e histórico de auditoria das movimentações.",
+    "repo_hint": null
+  },
+  {
+    "id": 18,
+    "title": "Gerador de Senhas Fortes",
+    "level": 1,
+    "level_label": "Iniciante · Micro-Utilitários",
+    "category": "Segurança / Utilitário",
+    "stack": "JavaScript/TypeScript + Web Crypto API",
+    "description": "Utilitário criptográfico que gera senhas de alta entropia usando `crypto.getRandomValues`, com controles deslizantes de tamanho (8 a 64 caracteres) e seleção granular de maiúsculas, minúsculas, números e símbolos. Exibe um medidor visual de força (entropia em bits), evita caracteres ambíguos opcionalmente e copia com um clique.",
+    "repo_hint": "repositório local: password_generator-main"
+  },
+  {
+    "id": 19,
+    "title": "Jogo de Memória Interativo",
+    "level": 1,
+    "level_label": "Iniciante · Micro-Utilitários",
+    "category": "Jogos / Cognitivo",
+    "stack": "React/TypeScript + Framer Motion",
+    "description": "Jogo de cartas com flip 3D animado, múltiplos temas (matemática, história, tabela periódica e bíblico) e níveis de tabuleiro (`4x4`, `4x6`, `6x6`). Registra contagem de jogadas, cronômetro, cálculo de precisão e tabela de melhores tempos por dificuldade, ideal para uso didático em sala de aula.",
+    "repo_hint": null
+  },
+  {
+    "id": 20,
+    "title": "Sistema de Registro de Ponto",
+    "level": 2,
+    "level_label": "Intermediário · CRUD & Gestão",
+    "category": "RH / Operações",
+    "stack": "Node/TS + React + Geolocation API",
+    "description": "Controle de jornada com batida de entrada, intervalos e saída, cálculo automático de banco de horas, horas extras e atrasos, além de justificativa de ausências com aprovação de gestor. Opcionalmente captura carimbo de hora do servidor e localização aproximada para evitar fraudes e exporta espelho de ponto mensal em PDF.",
+    "repo_hint": null
+  },
+  {
+    "id": 21,
+    "title": "Aplicativo de Controle de Dieta",
+    "level": 2,
+    "level_label": "Intermediário · CRUD & Gestão",
+    "category": "Saúde & Bem-Estar",
+    "stack": "React/TS + Node/SQLite + Tabela TACO",
+    "description": "Diário alimentar que calcula meta calórica diária (TMB/GET) e acompanha ingestão de macronutrientes (proteínas, carboidratos, gorduras) e hidratação por refeição. Utiliza base de alimentos brasileiros (Tabela TACO), registra evolução de peso corporal e gera gráficos semanais de aderência.",
+    "repo_hint": null
+  },
+  {
+    "id": 22,
+    "title": "Rastreador de Tarefas com Notificações",
+    "level": 2,
+    "level_label": "Intermediário · CRUD & Gestão",
+    "category": "Produtividade / PWA",
+    "stack": "React/TS + Web Push / Notification API + Service Worker",
+    "description": "Aplicativo PWA de lembretes recorrentes (diários, semanais ou por horário fixo) com disparo de notificações push do navegador e modo soneca inteligente. Funciona offline via Service Worker e sincroniza o status das conclusões assim que o dispositivo reconecta.",
+    "repo_hint": null
+  },
+  {
+    "id": 23,
+    "title": "Sistema de Login com Flask e PostgreSQL",
+    "level": 2,
+    "level_label": "Intermediário · CRUD & Gestão",
+    "category": "Segurança / Template Base",
+    "stack": "Python (Flask) + PostgreSQL + bcrypt + JWT/Sessions",
+    "description": "Boilerplate reutilizável de autenticação segura com hash de senhas (`bcrypt`/`argon2`), recuperação de senha por token temporário, controle de permissões por papel (RBAC), proteção CSRF e bloqueio contra força bruta. Criado como fundação confiável para acelerar o início de novos sistemas web em Flask.",
+    "repo_hint": null
+  },
+  {
+    "id": 24,
+    "title": "Gerador de QR Code para Dados de Contato",
+    "level": 1,
+    "level_label": "Iniciante · Micro-Utilitários",
+    "category": "Produtividade / Marketing",
+    "stack": "Node/React + biblioteca vCard / QRCode",
+    "description": "Ferramenta que gera QR Codes no padrão `vCard 3.0` contendo nome, telefone, WhatsApp, e-mail, empresa (ex.: IO Santos Consultoria) e links sociais, permitindo que qualquer smartphone salve o contato ao escanear. Suporta customização de cor/margem, inserção de logo central e download em PNG/SVG de alta resolução.",
+    "repo_hint": "repositório local: qrcode-manegement-main"
+  },
+  {
+    "id": 25,
+    "title": "API de Conversão de Medidas",
+    "level": 1,
+    "level_label": "Iniciante · Micro-Utilitários",
+    "category": "Backend / Ciência",
+    "stack": "Node.js/TypeScript (Express) ou FastAPI",
+    "description": "Microsserviço REST determinístico para conversão precisa de grandezas físicas (comprimento, massa, temperatura, pressão, energia, velocidade e área no SI e sistema imperial), pensado para uso em nivelamento de Física e Química. Expõe endpoints documentados com validação de schema, tabela de fatores exatos e precisão configurável de casas decimais.",
+    "repo_hint": null
+  },
+  {
+    "id": 26,
+    "title": "Chatbot Educacional com OpenAI API",
+    "level": 3,
+    "level_label": "Avançado · SaaS & Simulações",
+    "category": "IA / EdTech",
+    "stack": "Node/TS + OpenAI/Gemini API + RAG/Contexto Escolar",
+    "description": "Tutor virtual socrático configurado para não apenas dar respostas prontas, mas guiar o aluno com pistas graduais, exemplos cotidianos e verificação de entendimento por série/disciplina. A arquitetura conceitual deste projeto evoluiu diretamente para o **Mentor ZIOS** integrado na `SalaDeAula` do Hemera OS.",
+    "repo_hint": "evoluído no Mentor ZIOS do Hemera"
+  },
+  {
+    "id": 27,
+    "title": "Sistema de Monitoramento de Saúde",
+    "level": 3,
+    "level_label": "Avançado · SaaS & Simulações",
+    "category": "HealthTech",
+    "stack": "React/TS + Node/Supabase + Recharts",
+    "description": "Painel longitudinal de indicadores vitais (pressão arterial, glicemia, peso/IMC, sono e atividade física) com faixas de referência clínica, gráficos de tendência e alertas visuais para leituras fora do padrão. Gera resumo clínico em PDF para o usuário levar à consulta médica.",
+    "repo_hint": "correlato local: VivaBem"
+  },
+  {
+    "id": 28,
+    "title": "Aplicativo de Rastreamento de Hábitos",
+    "level": 2,
+    "level_label": "Intermediário · CRUD & Gestão",
+    "category": "Produtividade / Comportamento",
+    "stack": "React/TS + LocalStorage/Supabase",
+    "description": "Habit tracker inspirado no modelo de *streaks* e mapa de calor anual (estilo contribuições do GitHub) para consolidar rotinas de estudo, leitura, treino e devocional. Oferece check-in em um toque, metas flexíveis (ex.: 4x por semana) e análise de dias com maior taxa de consistência.",
+    "repo_hint": null
+  },
+  {
+    "id": 29,
+    "title": "Editor de Texto Minimalista",
+    "level": 1,
+    "level_label": "Iniciante · Micro-Utilitários",
+    "category": "Produtividade / Escrita",
+    "stack": "React/TypeScript + LocalStorage/File System Access API",
+    "description": "Ambiente de escrita livre de distrações (ideal para redigir capítulos de livros, poemas e artigos) em tema claro de alto contraste com contagem em tempo real de palavras, caracteres e tempo estimado de leitura. Possui salvamento automático contínuo, modo foco por parágrafo e exportação direta para `.md`, `.txt` e PDF.",
+    "repo_hint": null
+  },
+  {
+    "id": 30,
+    "title": "Simulador de Calculadora de Juros Compostos",
+    "level": 1,
+    "level_label": "Iniciante · Micro-Utilitários",
+    "category": "Educação Financeira",
+    "stack": "React/TypeScript + Recharts",
+    "description": "Simulador interativo onde o usuário informa capital inicial, aporte mensal, taxa (mensal ou anual) e prazo para visualizar a curva exponencial de crescimento patrimonial. Compara visualmente o total investido versus os juros acumulados mês a mês em tabela detalhada e gráfico de área, funcionando também como recurso didático para aulas de Matemática Financeira.",
+    "repo_hint": null
+  },
+  {
+    "id": 31,
+    "title": "Sistema de Avaliação de Produtos",
+    "level": 2,
+    "level_label": "Intermediário · CRUD & Gestão",
+    "category": "E-commerce / Qualidade",
+    "stack": "Node/TS + React + PostgreSQL",
+    "description": "Módulo de reviews com notas de 1 a 5 estrelas, subcritérios (custo-benefício, entrega, qualidade), upload de fotos do comprador, selo de compra verificada e votação de \"avaliação útil\". Inclui painel de moderação anti-spam e histograma agregado por produto.",
+    "repo_hint": null
+  },
+  {
+    "id": 32,
+    "title": "Aplicativo de Planejamento de Viagens com APIs de Mapas",
+    "level": 2,
+    "level_label": "Intermediário · CRUD & Gestão",
+    "category": "Turismo / Utilidade",
+    "stack": "React/TS + Leaflet/Google Maps API + OpenWeather",
+    "description": "Organizador de roteiros dia a dia com pinos interativos no mapa, cálculo de distância/tempo entre atrações, checklist de bagagem e controle de orçamento dividido por hospedagem, transporte e alimentação. Permite compartilhar o roteiro consolidado em link somente leitura ou PDF.",
+    "repo_hint": null
+  },
+  {
+    "id": 33,
+    "title": "Sistema de Doações para Organizações Religiosas",
+    "level": 2,
+    "level_label": "Intermediário · CRUD & Gestão",
+    "category": "Gestão Eclesiástica / Financeiro",
+    "stack": "Node/TS + Supabase + Pix/Mercado Pago",
+    "description": "Portal transparente para igrejas receberem dízimos e ofertas específicas (missões, reforma, ação social) com geração de QR Code Pix, emissão automática de recibo digital e prestação de contas em painel administrativo. Separa receitas por fundo/ministério garantindo governança e rastreabilidade contábil.",
+    "repo_hint": "correlato: ipbpalmeirasba"
+  },
+  {
+    "id": 34,
+    "title": "Análise de Sentimentos em Textos",
+    "level": 3,
+    "level_label": "Avançado · SaaS & Simulações",
+    "category": "IA / NLP",
+    "stack": "Python (FastAPI/NLTK/Transformers) ou Node + Gemini Structured Outputs",
+    "description": "Serviço analítico que classifica comentários, avaliações ou mensagens de ouvidoria em polaridade (`Positivo`, `Neutro`, `Negativo`), intensidade emocional e tópicos recorrentes. Entrega nuvem de palavras, evolução temporal de humor e exportação de relatório para tomada de decisão.",
+    "repo_hint": null
+  },
+  {
+    "id": 35,
+    "title": "Sistema de Gerenciamento de Usuários",
+    "level": 2,
+    "level_label": "Intermediário · CRUD & Gestão",
+    "category": "Infraestrutura / IAM",
+    "stack": "Node/TS ou Java/Spring + PostgreSQL",
+    "description": "Painel administrativo centralizado de identidades com cadastro, ativação/suspensão de contas, perfis de acesso granulares (RBAC), log de auditoria de login e troca forçada de senha. Serve como núcleo de governança reutilizável entre múltiplos sistemas da suíte IO Santos.",
+    "repo_hint": "correlato local: peniel_gestaousers, user-management-java-master"
+  },
+  {
+    "id": 36,
+    "title": "Jogo da Forca",
+    "level": 1,
+    "level_label": "Iniciante · Micro-Utilitários",
+    "category": "Jogos / Educativo",
+    "stack": "React/TypeScript ou Python",
+    "description": "Clássico jogo de adivinhação de palavras com bancos temáticos configuráveis (História, Química, Geografia, Vocabulário Bíblico), dicas progressivas e desenho SVG animado passo a passo. Controla letras já tentadas, normaliza acentos do português automaticamente e contabiliza sequência de vitórias.",
+    "repo_hint": null
+  },
+  {
+    "id": 37,
+    "title": "Aplicativo de Estudos Bíblicos Interativo",
+    "level": 2,
+    "level_label": "Intermediário · CRUD & Gestão",
+    "category": "Fé / Educação",
+    "stack": "React/TS + Supabase",
+    "description": "Plataforma de estudo dirigido com planos de leitura (cronológico, temático ou anual), anotações vinculadas a versículos, marcações coloridas, referências cruzadas e perguntas de reflexão em grupo. Salva o progresso por capítulo e permite exportar cadernos de estudo.",
+    "repo_hint": null
+  },
+  {
+    "id": 38,
+    "title": "Sistema de Gerenciamento de Ordens de Serviço",
+    "level": 2,
+    "level_label": "Intermediário · CRUD & Gestão",
+    "category": "Micro-SaaS / Serviços Técnicos",
+    "stack": "Node/TS + React + PostgreSQL + PDF",
+    "description": "Software completo para assistências técnicas, oficinas e prestadores controlarem OS desde a abertura até a entrega: cadastro de cliente/equipamento, diagnóstico, peças utilizadas, mão de obra, status (`Aberta`, `Em Orçamento`, `Aprovada`, `Concluída`) e impressão de comprovante/garantia com QR Code de acompanhamento.",
+    "repo_hint": null
+  },
+  {
+    "id": 39,
+    "title": "Simulador de Linhas do Tempo Bíblicas",
+    "level": 2,
+    "level_label": "Intermediário · CRUD & Gestão",
+    "category": "Fé / História / Visualização",
+    "stack": "React/TypeScript + Timeline Interativa",
+    "description": "Linha do tempo cronológica e navegável com zoom conectando eventos bíblicos (Gênesis ao Apocalipse) a marcos da História Antiga (Egito, Babilônia, Pérsia, Grécia e Roma). Cada evento abre cartão detalhado com data aproximada, referências bíblicas, personagens envolvidos e mapa histórico correspondente.",
+    "repo_hint": null
+  },
+  {
+    "id": 40,
+    "title": "Aplicativo de Estatísticas de Tempo de Estudo",
+    "level": 2,
+    "level_label": "Intermediário · CRUD & Gestão",
+    "category": "Educação / Produtividade",
+    "stack": "React/TS + Recharts + Pomodoro Engine",
+    "description": "Cronômetro inteligente (Pomodoro e tempo livre) categorizado por disciplina e assunto que transforma sessões de estudo em métricas claras: horas líquidas semanais, distribuição por matéria, horários de pico de foco e metas para provas/concursos.",
+    "repo_hint": null
+  },
+  {
+    "id": 41,
+    "title": "Sistema de Rastreamento de Doações",
+    "level": 2,
+    "level_label": "Intermediário · CRUD & Gestão",
+    "category": "Transparência / Terceiro Setor",
+    "stack": "Node/TS + Supabase",
+    "description": "Sistema focado na rastreabilidade fim a fim de doações financeiras ou de mantimentos (cestas básicas, roupas), gerando código de protocolo para o doador acompanhar cada etapa: recebimento, triagem, alocação em campanha e entrega final comprovada.",
+    "repo_hint": null
+  },
+  {
+    "id": 42,
+    "title": "Aplicativo de Busca de Endereços com API de CEP",
+    "level": 1,
+    "level_label": "Iniciante · Micro-Utilitários",
+    "category": "Utilitário / Geolocalização",
+    "stack": "React/TS + ViaCEP + Leaflet/OpenStreetMap",
+    "description": "Buscador bidirecional que consulta endereços por CEP ou descobre o CEP a partir de UF, cidade e nome de rua, exibindo o ponto aproximado em mapa interativo. Inclui histórico de consultas recentes, validação de máscara brasileira e cópia formatada para formulários e entregas.",
+    "repo_hint": null
+  },
+  {
+    "id": 43,
+    "title": "Jogo de Matemática para Crianças",
+    "level": 1,
+    "level_label": "Iniciante · Micro-Utilitários",
+    "category": "EdTech Infantil",
+    "stack": "React/TypeScript + Web Audio API",
+    "description": "Jogo educativo gamificado para ensino fundamental inicial com desafios progressivos das quatro operações (adição, subtração, multiplicação e divisão), estrelas de recompensa e reforço sonoro/visual positivo. Adapta a velocidade e magnitude dos números conforme o índice de acertos da criança e oferece relatório resumido para pais e professores.",
+    "repo_hint": null
+  },
+  {
+    "id": 44,
+    "title": "Simulador de Plantio",
+    "level": 3,
+    "level_label": "Avançado · SaaS & Simulações",
+    "category": "AgroTech / EdTech",
+    "stack": "React/TS + Engine de Simulação de Ciclos",
+    "description": "Simulador educativo de cultivo agrícola/horta escolar que modela variáveis reais: tipo de solo, irrigação, incidência solar, pragas, adubação e ciclo de crescimento até a colheita. Conectado às práticas do CEEP, permite testar cenários de manejo sustentável antes do plantio físico.",
+    "repo_hint": "correlato local: crafthortaceeps"
+  },
+  {
+    "id": 45,
+    "title": "Sistema de Análise de Dados Climáticos",
+    "level": 3,
+    "level_label": "Avançado · SaaS & Simulações",
+    "category": "Ciência de Dados / Meio Ambiente",
+    "stack": "Python/Node + Open-Meteo/INMET API + Dashboards",
+    "description": "Plataforma de coleta e análise de séries históricas de temperatura, pluviosidade, umidade, vento e radiação solar por município (ex.: Chapada Diamantina / Seabra). Calcula médias sazonais, detecta anomalias térmicas/estiagem e gera gráficos comparativos anuais.",
+    "repo_hint": null
+  },
+  {
+    "id": 46,
+    "title": "Controle de Estoque de Supermercado",
+    "level": 2,
+    "level_label": "Intermediário · CRUD & Gestão",
+    "category": "Varejo / ERP Leve",
+    "stack": "Node/TS + PostgreSQL + Leitor de Código de Barras",
+    "description": "Controle de mercadorias por código EAN/barras, lote e data de validade (regra FEFO — *First Expired, First Out*), registrando entradas via fornecedor, saídas de caixa e quebras. Emite alertas preventivos de produtos próximos ao vencimento e curva ABC de giro de estoque.",
+    "repo_hint": null
+  },
+  {
+    "id": 47,
+    "title": "Jogo de Adivinhação",
+    "level": 1,
+    "level_label": "Iniciante · Micro-Utilitários",
+    "category": "Jogos / Lógica",
+    "stack": "Python ou React/TypeScript",
+    "description": "Jogo leve de dedução numérica e lógica com modos \"quente/frio\", dicas matemáticas (paridade, divisibilidade, intervalo binário) e limite de tentativas por dificuldade. Excelente projeto didático para ensinar busca binária, condicionais e loops em aulas introdutórias de programação.",
+    "repo_hint": null
+  },
+  {
+    "id": 48,
+    "title": "Sistema de Cadastro de Voluntários",
+    "level": 2,
+    "level_label": "Intermediário · CRUD & Gestão",
+    "category": "Terceiro Setor / Eventos",
+    "stack": "React/TS + Node/Supabase",
+    "description": "Portal de inscrição e gestão de escalas para voluntários em igrejas, ONGs ou projetos escolares, mapeando habilidades, disponibilidade de dias/turnos e histórico de participação. Gera escalas automáticas sem conflito de horário e emite certificados de horas voluntárias.",
+    "repo_hint": null
+  },
+  {
+    "id": 49,
+    "title": "Aplicativo de Exercícios de Lógica Matemática",
+    "level": 1,
+    "level_label": "Iniciante · Micro-Utilitários",
+    "category": "Educação / Matemática",
+    "stack": "React/TypeScript",
+    "description": "Treinador interativo de raciocínio lógico abordando tabelas-verdade, proposições (`AND`, `OR`, `XOR`, implicação), sequências numéricas, conjuntos e silogismos. Gera variações algorítmicas de questões para evitar repetição, fornece passo a passo da resolução e acompanha a evolução por tópico.",
+    "repo_hint": null
+  },
+  {
+    "id": 50,
+    "title": "Sistema de Gestão de Eventos Religiosos",
+    "level": 2,
+    "level_label": "Intermediário · CRUD & Gestão",
+    "category": "Eventos / Igrejas",
+    "stack": "React/TS + Node/Supabase + QR Code Check-in",
+    "description": "Plataforma para retiros, congressos e conferências gerenciando inscrições, lotes/pagamentos, alocação em alojamentos/grupos, programação de palestras e credenciamento rápido na portaria via leitura de QR Code.",
+    "repo_hint": null
+  },
+  {
+    "id": 51,
+    "title": "Simulador de Combate Bíblico",
+    "level": 3,
+    "level_label": "Avançado · SaaS & Simulações",
+    "category": "Jogos / Estratégia",
+    "stack": "TypeScript + Engine de Turnos e Atributos",
+    "description": "Simulador tático por turnos recriando batalhas históricas do Antigo Testamento (como Jericó, Vale de Elá e Gideão), considerando terreno, moral, formações, logística e decisões estratégicas. Combina mecânica de RPG tático com contexto histórico-geográfico das campanhas.",
+    "repo_hint": null
+  },
+  {
+    "id": 52,
+    "title": "Gerador de Relatórios de Atividades",
+    "level": 1,
+    "level_label": "Iniciante · Micro-Utilitários",
+    "category": "Produtividade / Escolar",
+    "stack": "Node/TS ou Python + jsPDF / ReportLab",
+    "description": "Gerador estruturado que transforma registros rápidos de atividades diárias ou aulas ministradas em relatórios padronizados prontos para entrega à coordenação ou clientes. Possui templates reutilizáveis, cálculo automático de carga horária total, campo de assinatura e exportação em PDF e CSV.",
+    "repo_hint": null
+  },
+  {
+    "id": 53,
+    "title": "Sistema de Rastreamento de Habilidades",
+    "level": 3,
+    "level_label": "Avançado · SaaS & Simulações",
+    "category": "EdTech / RH / Competências",
+    "stack": "React/TS + Node/Supabase + Gráfico Radar",
+    "description": "Matriz de competências técnicas e socioemocionais (alinhadas à BNCC ou trilhas de carreira) que mede nível atual versus meta, sugere evidências/projetos práticos para evoluir cada habilidade e renderiza gráfico radar individual e por turma/equipe.",
+    "repo_hint": null
+  },
+  {
+    "id": 54,
+    "title": "Simulador de Clima em Ambientes Controlados",
+    "level": 3,
+    "level_label": "Avançado · SaaS & Simulações",
+    "category": "Ciência / Engenharia / Estufas",
+    "stack": "React/TS + Modelo Termodinâmico + ESP32 opcional",
+    "description": "Ambiente virtual de estufa ou sala climatizada onde o usuário ajusta temperatura alvo, umidificação, ventilação e iluminação LED para observar resposta térmica e consumo energético em tempo real. Pode ser acoplado posteriormente a sensores reais via ESP32-S3.",
+    "repo_hint": null
+  },
+  {
+    "id": 55,
+    "title": "Aplicativo de Ensino de Geografia com Mapas Interativos",
+    "level": 3,
+    "level_label": "Avançado · SaaS & Simulações",
+    "category": "EdTech / Geografia",
+    "stack": "React/TS + Leaflet/GeoJSON",
+    "description": "Atlas escolar interativo com camadas selecionáveis (relevo, biomas, bacias hidrográficas, fusos horários, indicadores socioeconômicos) e modo desafio onde o aluno localiza estados, capitais, países e acidentes geográficos diretamente no mapa.",
+    "repo_hint": null
+  },
+  {
+    "id": 56,
+    "title": "Sistema de Monitoramento de Qualidade de Água",
+    "level": 3,
+    "level_label": "Avançado · SaaS & Simulações",
+    "category": "Meio Ambiente / Laboratório Escolar",
+    "stack": "Node/TS + React + Padrões CONAMA",
+    "description": "Sistema para registrar e analisar parâmetros físico-químicos da água (pH, turbidez, oxigênio dissolvido, condutividade, temperatura e coliformes) por ponto de coleta georreferenciado. Compara automaticamente contra limites da resolução CONAMA, calcula índice de qualidade (IQA) e emite alertas de contaminação.",
+    "repo_hint": null
+  },
+  {
+    "id": 57,
+    "title": "Controle de Inventário de Igrejas",
+    "level": 2,
+    "level_label": "Intermediário · CRUD & Gestão",
+    "category": "Patrimônio / Gestão Eclesiástica",
+    "stack": "Node/TS + React + Etiquetas QR",
+    "description": "Cadastro patrimonial de equipamentos de som, instrumentos musicais, mídia, projetores e mobiliário com número de tombamento, foto, estado de conservação, responsável e registro de empréstimos entre ministérios. Facilita conferência anual de patrimônio via leitura de etiquetas QR.",
+    "repo_hint": null
+  },
+  {
+    "id": 58,
+    "title": "Jogo de Trivia Bíblica",
+    "level": 1,
+    "level_label": "Iniciante · Micro-Utilitários",
+    "category": "Fé / Gamificação",
+    "stack": "React/TypeScript + JSON/Supabase",
+    "description": "Quiz temático organizado por livros do Antigo e Novo Testamento, personagens, parábolas e eventos históricos, com modos solo e disputa local por equipes (células/jovens). Cada questão exibe a referência bíblica exata ao confirmar a resposta, estimulando o estudo contextualizado.",
+    "repo_hint": null
+  },
+  {
+    "id": 59,
+    "title": "Aplicativo de Controle de Medicamentos",
+    "level": 2,
+    "level_label": "Intermediário · CRUD & Gestão",
+    "category": "Saúde Pessoal",
+    "stack": "React/TS PWA + Notificações",
+    "description": "Gerenciador de horários de medicação contínua ou temporária com posologia, contagem automática de comprimidos restantes, alerta de reposição antes de acabar e histórico de doses tomadas (útil para pacientes e cuidadores de idosos).",
+    "repo_hint": null
+  },
+  {
+    "id": 60,
+    "title": "Gerenciador de Tempo para Estudos Bíblicos",
+    "level": 2,
+    "level_label": "Intermediário · CRUD & Gestão",
+    "category": "Fé / Produtividade",
+    "stack": "React/TypeScript",
+    "description": "Agenda dedicada para organizar blocos de leitura bíblica, devocional, preparação de sermões/aulas de EBD e memorização de versículos, com metas semanais, cronômetro de foco e relatório de constância espiritual.",
+    "repo_hint": null
+  },
+  {
+    "id": 61,
+    "title": "Sistema de Planejamento de Estudos",
+    "level": 2,
+    "level_label": "Intermediário · CRUD & Gestão",
+    "category": "EdTech / Concursos & ENEM",
+    "stack": "React/TS + Node/SQLite + Algoritmo de Revisão Espaçada",
+    "description": "Montador de cronograma dinâmico baseado na disponibilidade semanal do estudante e no peso de cada disciplina no edital, integrando ciclo de revisões espaçadas (`1d / 7d / 30d`), registro de simulados e ajuste automático quando um bloco atrasa.",
+    "repo_hint": null
+  },
+  {
+    "id": 62,
+    "title": "Análise de Performance de Jogadores Esportivos",
+    "level": 3,
+    "level_label": "Avançado · SaaS & Simulações",
+    "category": "Sports Analytics",
+    "stack": "React/TS + Node/PostgreSQL + Recharts",
+    "description": "Plataforma de scout e estatísticas esportivas que consolida métricas por atleta e partida (minutos jogados, eficiência, passes, finalizações, mapa de consistência) permitindo comparar evolução entre jogos e gerar relatórios de desempenho para treinadores.",
+    "repo_hint": null
+  },
+  {
+    "id": 63,
+    "title": "Aplicativo de Gerenciamento de Projetos",
+    "level": 2,
+    "level_label": "Intermediário · CRUD & Gestão",
+    "category": "Gestão / Consultoria",
+    "stack": "React/TS + Node/Supabase",
+    "description": "Ferramenta de gestão de múltiplos projetos com escopo, marcos (*milestones*), lista de entregas, horas investidas, status semafórico e visão de portfólio — diretamente alinhada à necessidade operacional da IO Santos Consultoria.",
+    "repo_hint": null
+  },
+  {
+    "id": 64,
+    "title": "Simulador de Milagres Bíblicos",
+    "level": 3,
+    "level_label": "Avançado · SaaS & Simulações",
+    "category": "Educação / Visualização Interativa",
+    "stack": "React/TS + Animações Canvas/Framer Motion",
+    "description": "Experiência interativa e ilustrativa para ensino bíblico (EBD e projetos culturais) que apresenta o contexto geográfico, histórico e narrativo dos milagres registrados nas Escrituras com linha interativa, animações didáticas e quiz de fixação.",
+    "repo_hint": null
+  },
+  {
+    "id": 65,
+    "title": "Sistema de Rastreamento de Frequência de Usuários",
+    "level": 3,
+    "level_label": "Avançado · SaaS & Simulações",
+    "category": "Gestão / Controle de Acesso",
+    "stack": "Node/TS + Supabase + QR Code Scanner",
+    "description": "Sistema de presença digital por QR Code ou lista rápida para escolas, cursos e eventos, calculando automaticamente percentual de frequência, alertas de risco de evasão/reprovação por falta (limite legal de 25%) e relatórios consolidados por turma ou período.",
+    "repo_hint": null
+  },
+  {
+    "id": 66,
+    "title": "Sistema Educacional com Gerenciamento de Turmas",
+    "level": 3,
+    "level_label": "Avançado · SaaS & Simulações",
+    "category": "EdTech SaaS Principal",
+    "stack": "React/TS + Node/TS + Supabase/SQLite + PentaIA",
+    "description": "Produto carro-chefe evoluído de `Lumenios` + `NioCortex` + `saasgestao_escolar` diretamente para o **Hemera OS** (já nas Fases 1–6!), reunindo autenticação JWT, isolamento multi-tenant por escola/turma, mural de avisos Zero-Trust, Sala de Aula, boletim com exportação CSV e Estúdio PentaIA BNCC.",
+    "repo_hint": "consolidado no Hemera OS / saasgestao_escolar"
+  },
+  {
+    "id": 67,
+    "title": "Sistema Imobiliário para Cadastro de Imóveis",
+    "level": 3,
+    "level_label": "Avançado · SaaS & Simulações",
+    "category": "PropTech / SaaS",
+    "stack": "React/TS + Node/Supabase + Mapas",
+    "description": "Plataforma para imobiliárias e corretores gerenciarem carteira de imóveis (venda e locação) com galeria de fotos, planta, filtros avançados (bairro, quartos, área, valor), funil de leads/visitas agendadas e página pública SEO-friendly por imóvel.",
+    "repo_hint": null
+  },
+  {
+    "id": 68,
+    "title": "Sistema para ONGs com Gestão de Campanhas",
+    "level": 3,
+    "level_label": "Avançado · SaaS & Simulações",
+    "category": "Terceiro Setor / SaaS",
+    "stack": "React/TS + Node/Supabase",
+    "description": "Hub completo para ONGs criarem campanhas com meta financeira ou de insumos, termômetro de arrecadação em tempo real, gestão de beneficiários, prestação de contas pública com fotos/notas fiscais e emissão de relatórios para patrocinadores.",
+    "repo_hint": null
+  },
+  {
+    "id": 69,
+    "title": "Cardápio Digital com QR Code",
+    "level": 1,
+    "level_label": "Iniciante · Micro-Utilitários",
+    "category": "Micro-SaaS / Comércio Local",
+    "stack": "React/TS + Tailwind + QRCode + WhatsApp Link",
+    "description": "Vitrine digital mobile-first para lanchonetes, pizzarias e restaurantes exibirem pratos por categoria com fotos, preços, observações e badges de disponibilidade. Gera automaticamente o QR Code de mesa pronto para impressão e envia o pedido montado direto para o WhatsApp do estabelecimento — produto de giro rápido para a IO Santos Consultoria.",
+    "repo_hint": null
+  },
+  {
+    "id": 70,
+    "title": "Gestão de Restaurante com Controle de Pedidos",
+    "level": 3,
+    "level_label": "Avançado · SaaS & Simulações",
+    "category": "FoodTech / PDV",
+    "stack": "React/TS + Node/TS + WebSockets/Polling",
+    "description": "Sistema de operação de salão e delivery com mapa de mesas, comanda eletrônica para garçons, tela de cozinha (KDS) com fila por ordem de preparo, fechamento de conta dividido e resumo financeiro diário por forma de pagamento.",
+    "repo_hint": "correlato: gestao_dondoca"
+  },
+  {
+    "id": 71,
+    "title": "Sistema de Gerenciamento para Lava-Jato",
+    "level": 2,
+    "level_label": "Intermediário · CRUD & Gestão",
+    "category": "Micro-SaaS / Serviços Automotivos",
+    "stack": "Node/TS + React + WhatsApp Notification",
+    "description": "Controle de fila de veículos por placa e tipo de lavagem (simples, completa, higienização), acompanhamento visual de pátio (`Aguardando`, `Lavando`, `Secagem`, `Pronto`), aviso rápido ao cliente quando o carro fica pronto, caixa diário e cartão fidelidade digital.",
+    "repo_hint": null
+  },
+  {
+    "id": 72,
+    "title": "Sistema para Condomínios com Reservas de Áreas Comuns",
+    "level": 3,
+    "level_label": "Avançado · SaaS & Simulações",
+    "category": "PropTech / Gestão Condominial",
+    "stack": "React/TS + Node/Supabase",
+    "description": "Portal do síndico e moradores oferecendo calendário sem conflitos para reserva de salão de festas/churrasqueira, mural de comunicados, registro de encomendas na portaria, abertura de ocorrências de manutenção e gestão de visitantes.",
+    "repo_hint": null
+  },
+  {
+    "id": 73,
+    "title": "Sistema de Gestão para Negócios",
+    "level": 3,
+    "level_label": "Avançado · SaaS & Simulações",
+    "category": "ERP / PMEs",
+    "stack": "React/TS + Node/TS + PostgreSQL/Supabase",
+    "description": "Suite enxuta de gestão comercial para micro e pequenas empresas integrando cadastro de clientes/fornecedores, catálogo de produtos/serviços, vendas/orçamentos, contas a pagar/receber, fluxo de caixa e indicadores de margem em um único painel Aurora Glass.",
+    "repo_hint": "mini-ERP IO Santos"
+  },
+  {
+    "id": 74,
+    "title": "E-commerce com Checkout Simples",
+    "level": 3,
+    "level_label": "Avançado · SaaS & Simulações",
+    "category": "Comércio Eletrônico",
+    "stack": "React/TS + Node/TS + Pix/Mercado Pago",
+    "description": "Loja virtual enxuta e de alta conversão com vitrine filtrável, carrinho persistente, cálculo de frete por CEP e checkout em uma única tela (Pix e cartão), ideal para pequenos varejistas e venda de infoprodutos/livros da IO Santos.",
+    "repo_hint": null
+  },
+  {
+    "id": 75,
+    "title": "Agendamento e Gerenciamento de Pedidos",
+    "level": 2,
+    "level_label": "Intermediário · CRUD & Gestão",
+    "category": "Micro-SaaS / Serviços & Comércio",
+    "stack": "React/TS + Node/Supabase",
+    "description": "Portal híbrido para negócios locais (salões, barbearias, confeitarias, gráficas) combinarem agenda de horários disponíveis sem choque com fila de pedidos sob encomenda, confirmação automática e histórico completo por cliente.",
+    "repo_hint": null
+  },
+  {
+    "id": 76,
+    "title": "Gerenciador de Recados Online",
+    "level": 1,
+    "level_label": "Iniciante · Micro-Utilitários",
+    "category": "Comunicação / Utilidade",
+    "stack": "Node/TS + SQLite/Supabase + React",
+    "description": "Mural digital de recados rápidos com criação de links compartilháveis, categorias de urgência, confirmação de leitura e opção de expiração automática da mensagem. Útil para secretarias escolares, recepções e pequenos escritórios substituírem bilhetes em papel.",
+    "repo_hint": null
+  },
+  {
+    "id": 77,
+    "title": "Sistema de Reservas de Hotel",
+    "level": 3,
+    "level_label": "Avançado · SaaS & Simulações",
+    "category": "Hotelaria / Turismo",
+    "stack": "React/TS + Node/PostgreSQL",
+    "description": "Motor de hospedagem para pousadas e hotéis regionais (ex.: Chapada Diamantina) com mapa visual de ocupação por quarto, tarifas sazonais, prevenção de *overbooking*, check-in/check-out, consumo de frigobar/extras e fechamento de diárias.",
+    "repo_hint": null
+  },
+  {
+    "id": 78,
+    "title": "Plataforma de Feedback para Produtos",
+    "level": 2,
+    "level_label": "Intermediário · CRUD & Gestão",
+    "category": "Produto / SaaS",
+    "stack": "React/TS + Node/Supabase",
+    "description": "Portal público estilo *roadmap* onde usuários enviam sugestões de melhoria, reportam bugs e votam nas ideias mais relevantes (*upvotes*). A equipe muda o status (`Em Análise`, `Planejado`, `Em Produção`, `Lançado`) e notifica automaticamente quem votou.",
+    "repo_hint": null
+  },
+  {
+    "id": 79,
+    "title": "Sistema de Monitoramento de Energia Doméstica",
+    "level": 3,
+    "level_label": "Avançado · SaaS & Simulações",
+    "category": "IoT / Sustentabilidade",
+    "stack": "Node/TS + React + Recharts + ESP32/Sensor de Corrente",
+    "description": "Dashboard que recebe leituras de consumo elétrico (kWh e potência instantânea) por circuito ou residência, estima a fatura mensal conforme bandeira tarifária e aponta horários de pico para reduzir desperdício de energia.",
+    "repo_hint": null
+  },
+  {
+    "id": 80,
+    "title": "Aplicativo de Investimento Automatizado",
+    "level": 4,
+    "level_label": "Especialista · IA, IoT & Jogos",
+    "category": "FinTech / Quant",
+    "stack": "Node/TS + Python Quant + APIs de Mercado + Backtesting Engine",
+    "description": "Plataforma de alocação sistemática e rebalanceamento automático de carteira baseada em perfil de risco e regras quantitativas (ex.: rebalanceamento por bandas, *DCA* inteligente). Inclui simulador de *backtesting* histórico, gestão de risco, trilha de auditoria e execução simulada (*paper trading*) antes de qualquer ordem real.",
+    "repo_hint": null
+  },
+  {
+    "id": 81,
+    "title": "Jogo Online de Estratégia por Turnos",
+    "level": 4,
+    "level_label": "Especialista · IA, IoT & Jogos",
+    "category": "GameDev Multiplayer",
+    "stack": "TypeScript + WebSockets/Colyseus + Mapa Hexagonal/Grid",
+    "description": "Jogo tático multiplayer em mapa de territórios/unidades com névoa de guerra, gestão de recursos, diplomacia, árvore de tecnologias e resolução autoritativa de turnos no servidor para evitar trapaças. Conta com sistema de salas, matchmaking, replay de partidas e ranking ELO.",
+    "repo_hint": "correlato local: benvik_ascensao_e_sangue"
+  },
+  {
+    "id": 82,
+    "title": "Sistema Completo de E-commerce",
+    "level": 4,
+    "level_label": "Especialista · IA, IoT & Jogos",
+    "category": "Plataforma Commerce Enterprise",
+    "stack": "Node/TS + PostgreSQL + Redis + Gateways de Pagamento + Webhooks",
+    "description": "Arquitetura completa de comércio eletrônico multi-categoria com variações de SKU, controle transacional de estoque com reserva temporária, cupons/promoções, múltiplos meios de pagamento via webhooks idempotentes, cálculo multi-transportadora, notas/etiquetas, área do cliente e painel BI de funil de vendas.",
+    "repo_hint": null
+  },
+  {
+    "id": 83,
+    "title": "Simulador de IA em Jogos",
+    "level": 4,
+    "level_label": "Especialista · IA, IoT & Jogos",
+    "category": "IA / GameDev",
+    "stack": "TypeScript/Python + Canvas 2D + Behavior Trees / A* / Q-Learning",
+    "description": "Laboratório visual interativo onde agentes autônomos navegam cenários com obstáculos usando algoritmos clássicos e modernos: busca de caminho (`A*`, Dijkstra), *Finite State Machines*, *Behavior Trees* e aprendizado por reforço simples. Permite inspecionar decisões, visão dos agentes e ajustar parâmetros em tempo real.",
+    "repo_hint": null
+  },
+  {
+    "id": 84,
+    "title": "Sistema de Monitoramento IoT",
+    "level": 4,
+    "level_label": "Especialista · IA, IoT & Jogos",
+    "category": "IoT / Telemetria em Tempo Real",
+    "stack": "Node/TS + MQTT Broker + Time-Series DB + ESP32-S3",
+    "description": "Plataforma de telemetria para conectar múltiplos dispositivos embarcados (ESP32-S3, sensores ambientais, atuadores) via MQTT/HTTP com provisionamento seguro por chave de dispositivo, gráficos em tempo real, regras de alerta automático (limiares) e envio de comandos remotos para atuadores.",
+    "repo_hint": "alinhado a hardware ESP32-S3 / Manna Team"
+  },
+  {
+    "id": 85,
+    "title": "Simulador de Tráfego Urbano",
+    "level": 4,
+    "level_label": "Especialista · IA, IoT & Jogos",
+    "category": "Simulação de Sistemas Complexos",
+    "stack": "TypeScript + Canvas/WebGL + Modelo Baseado em Agentes",
+    "description": "Simulador microscópico de fluxo viário com cruzamentos, semáforos adaptativos, faixas múltiplas e veículos autônomos seguindo modelos de distância de segurança (IDM). Mede tempo médio de espera, formação de congestionamentos em onda e permite testar sincronização de \"onda verde\" em cenários urbanos.",
+    "repo_hint": null
+  },
+  {
+    "id": 86,
+    "title": "Gerenciador de Operações em Blockchain",
+    "level": 4,
+    "level_label": "Especialista · IA, IoT & Jogos",
+    "category": "Web3 / Segurança",
+    "stack": "TypeScript + ethers.js/viem + Smart Contracts (Testnet/Mainnet)",
+    "description": "Painel de monitoramento e auditoria de carteiras, transações e contratos inteligentes em redes EVM, exibindo saldos multi-chain, histórico decodificado de chamadas, estimativa de *gas*, assinatura segura sem custódia de chave privada no servidor e alertas de movimentação on-chain.",
+    "repo_hint": null
+  },
+  {
+    "id": 87,
+    "title": "City Builder no Jardim do Éden com Adão e Eva",
+    "level": 4,
+    "level_label": "Especialista · IA, IoT & Jogos",
+    "category": "GameDev / City Builder Narrativo",
+    "stack": "TypeScript/Godot ou WebGL + Engine de Ecossistema",
+    "description": "Evolução do conceito autoral **Hortus Innocentiae**: construtor orgânico e contemplativo focado em harmonia ecológica, cuidado com os quatro rios, catalogação de fauna/flora, ciclos de dia/noite e decisões éticas que moldam o bioma, priorizando direção de arte luminosa, trilha ambiente e mecânicas sistêmicas sem combate destrutivo.",
+    "repo_hint": "projeto autoral: Hortus Innocentiae"
+  },
+  {
+    "id": 88,
+    "title": "Projeto Lívia: Chatbot Inteligente",
+    "level": 4,
+    "level_label": "Especialista · IA, IoT & Jogos",
+    "category": "IA Conversacional / Assistente Pessoal",
+    "stack": "Node/TS + Gemini API + Memória Vetorial (RAG) + Orquestração Multi-Agente",
+    "description": "Assistente cognitiva multimodal com memória de longo prazo por usuário, personalidade consistente, roteamento de ferramentas (agenda, resumos, busca, educação) e camada de segurança Zero-Trust (Heimdall). Conecta-se naturalmente à arquitetura da **PentaIA** (ZIOS + TAS + IRIS + Mercúrio).",
+    "repo_hint": "correlato: lyv / PentaIA"
+  },
+  {
+    "id": 89,
+    "title": "Nexus E-Sports",
+    "level": 4,
+    "level_label": "Especialista · IA, IoT & Jogos",
+    "category": "Plataforma Competitiva / Gaming",
+    "stack": "React/TS + Node/Supabase + Bracket Engine",
+    "description": "Hub competitivo baseado no repositório `nexus_e-sports-main` para organização de torneios e ligas de e-sports com inscrição de times, geração automática de chaves (eliminação simples, dupla e grupos), reporte/validação de partidas, rankings por temporada, perfis de jogadores e páginas de transmissão ao vivo.",
+    "repo_hint": "repositório local: nexus_e-sports-main"
+  },
+  {
+    "id": 90,
+    "title": "Sistema de Gerenciamento Jurídico",
+    "level": 3,
+    "level_label": "Avançado · SaaS & Simulações",
+    "category": "LegalTech",
+    "stack": "React/TS + Node/Supabase",
+    "description": "Evolução do projeto **IO Lex** voltado a escritórios de advocacia: gestão de processos (número CNJ, vara, partes, andamento), controle rígido de prazos processuais e audiências, pasta digital de peças/documentos, honorários e portal de acompanhamento simplificado para o cliente.",
+    "repo_hint": "repositório local: iolex"
+  },
+  {
+    "id": 91,
+    "title": "Projeto IO Lerni — Plataforma de Aprendizado",
+    "level": 3,
+    "level_label": "Avançado · SaaS & Simulações",
+    "category": "EdTech / LMS",
+    "stack": "React/TS + Node/Supabase",
+    "description": "Plataforma de cursos livres e trilhas gamificadas de aprendizagem contínua (baseada no repositório `iolerni-main`) com aulas modulares, certificados digitais verificáveis por QR Code, progresso por trilha e recomendações inteligentes, servindo como braço de cursos abertos irmão do Hemera OS.",
+    "repo_hint": "repositório local: iolerni-main"
+  },
+  {
+    "id": 92,
+    "title": "Aventuras da Roma Antiga",
+    "level": 4,
+    "level_label": "Especialista · IA, IoT & Jogos",
+    "category": "GameDev / EdTech Histórico",
+    "stack": "TypeScript + React/Canvas + Engine de Campanha Histórica",
+    "description": "Jogo histórico-estratégico derivado do projeto **Civis Romanus**, onde o jogador percorre a evolução política, militar e cultural de Roma (República ao Império), gerenciando senado, províncias, rotas comerciais, legiões e dilemas históricos reais com rigor historiográfico — unindo entretenimento e ensino de História.",
+    "repo_hint": "repositório local: civisromanus / scratch/civis-romanus"
+  }
+]
