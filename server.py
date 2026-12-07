@@ -19,9 +19,11 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-ORCHESTRATOR_DIR = Path(
-    r"C:\Users\Ian Santos\.gemini\antigravity\scratch\penta-spec-orchestrator"
-)
+ORCHESTRATOR_DIR = Path(r"C:\Users\Ian Santos\Desktop\VSCODE\penta-spec-cli")
+if not ORCHESTRATOR_DIR.exists():
+    ORCHESTRATOR_DIR = Path(
+        r"C:\Users\Ian Santos\.gemini\antigravity\scratch\penta-spec-orchestrator"
+    )
 if str(ORCHESTRATOR_DIR) not in sys.path:
     sys.path.insert(0, str(ORCHESTRATOR_DIR))
 
