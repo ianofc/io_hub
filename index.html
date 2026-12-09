@@ -37,16 +37,15 @@
     <section class="hero glass">
       <div class="hero-content">
         <div class="hero-tags">
-          <span class="pill pill-amber">DESTAQUE IO SANTOS</span>
-          <span class="pill pill-emerald">FASES 1–6 CONCLUÍDAS</span>
-          <span class="pill pill-info">100% NODE.JS / TYPESCRIPT</span>
+          <span class="pill pill-amber">4 PILARES SEPARADOS</span>
+          <span class="pill pill-emerald">HEMERA FASES 1–7</span>
+          <span class="pill pill-info">PENTAIA RUNTIME ≠ CLI CÓDIGO</span>
         </div>
-        <h1>Hemera OS — Ecossistema Educacional Unificado</h1>
+        <h1>MultiVerso IO — Sala de Controle dos 4 Pilares & 92 Projetos</h1>
         <p>
-          Gerencie todos os seus projetos locais, seus 52 repositórios no GitHub e o catálogo completo de
-          <strong>92 projetos divididos em 4 níveis de complexidade</strong>. Clique em qualquer card para acionar
-          <strong>IRIS Scan</strong>, <strong>ZIOS Plan</strong>, <strong>Construtor Auto-Fix</strong>,
-          <strong>Heimdall Audit</strong> ou <strong>Rollback</strong> em 1 clique.
+          Fronteiras limpas: <strong>PentaIA</strong> cuida do software e experiência do usuário (<em>runtime</em>),
+          <strong>AI Agent CLI (<code>penta-spec</code>)</strong> cuida do código e da auto-evolução segura (<em>build-time</em>),
+          <strong>Hemera OS</strong> entrega o produto escolar e o <strong>IO Hub</strong> governa tudo em 1 clique.
         </p>
         <div class="hero-actions">
           <button id="heroOpenHemera" type="button" class="btn btn-primary">Abrir Painel do Hemera OS</button>
@@ -68,8 +67,8 @@
           <span>Catálogo Mapeado</span>
         </div>
         <div class="stat-tile">
-          <strong>4</strong>
-          <span>Agentes Penta-Spec</span>
+          <strong>7</strong>
+          <span>Agentes CLI Código</span>
         </div>
       </div>
     </section>
@@ -77,6 +76,7 @@
     <!-- Filtros rápidos -->
     <nav class="filter-bar" aria-label="Filtrar fileiras">
       <button class="chip active" data-filter="all">Todos</button>
+      <button class="chip" data-filter="pillars">4 Pilares Oficiais</button>
       <button class="chip" data-filter="local">Locais (VSCODE)</button>
       <button class="chip" data-filter="github">GitHub (ianofc)</button>
       <button class="chip" data-filter="level-4">Nível 4 · Especialista (12)</button>
@@ -127,10 +127,25 @@
 
         <div class="tool-box">
           <h3>4. Heimdall · Auditoria & Rollback</h3>
-          <p>Auditoria estática instantânea (funciona sem API key) ou reversão segura.</p>
+          <p>Auditoria estática Zero-Trust (sem API key) ou reversão segura.</p>
           <div class="inline-actions">
             <button id="btnAudit" type="button" class="btn btn-emerald">Audit Estático</button>
             <button id="btnRollback" type="button" class="btn btn-rose">Rollback</button>
+          </div>
+        </div>
+
+        <div class="tool-box">
+          <h3>5. CHRONOS · Doctor & Saúde</h3>
+          <p>Calcula score de saúde (0–100), segurança e telemetria do repositório.</p>
+          <button id="btnDoctor" type="button" class="btn btn-primary full">Executar CHRONOS Doctor</button>
+        </div>
+
+        <div class="tool-box">
+          <h3>6. ATENA QA & MNEMOS Memória</h3>
+          <p>Analisa lacunas de testes/contratos e lê ADRs persistidos do projeto.</p>
+          <div class="inline-actions">
+            <button id="btnQa" type="button" class="btn btn-teal">ATENA QA</button>
+            <button id="btnMemory" type="button" class="btn btn-outline">MNEMOS ADRs</button>
           </div>
         </div>
       </div>

@@ -108,9 +108,34 @@ function renderRows() {
   rowsContainer.innerHTML = "";
   const f = state.filter;
 
+  if (f === "all" || f === "pillars") {
+    const pillarCards = state.localProjects
+      .filter((p) => p.pillar && matchesQuery(`${p.name} ${p.layer || ""} ${p.role || ""} ${p.stack} ${p.path}`))
+      .map((p) =>
+        buildCard({
+          title: p.name,
+          description: p.role || `Caminho local: ${p.path}`,
+          bannerClass: p.layer_code === "runtime-ai" ? "lvl-4" : p.layer_code === "product" ? "lvl-3" : "lvl-2",
+          badges: [
+            `<span class="pill pill-purple">${p.layer || "Pilar"}</span>`,
+            `<span class="pill pill-info">${p.stack}</span>`,
+            p.has_spec ? `<span class="pill pill-emerald">SPEC</span>` : "",
+          ],
+          payload: {
+            kind: "local",
+            title: p.name,
+            target: p.path,
+            description: `${p.role || ""}\n\nCamada: ${p.layer || "Pilar"}\nCaminho: ${p.path}`,
+            badges: [p.layer || "Pilar", p.stack, p.has_spec ? "PROJECT_SPEC.md" : "Sem SPEC"],
+          },
+        }),
+      );
+    renderRow("Os 4 Pilares Oficiais (Arquitetura Separada)", "PentaIA Runtime · Hemera Produto · AI Agent CLI · IO Hub", pillarCards);
+  }
+
   if (f === "all" || f === "local") {
     const cards = state.localProjects
-      .filter((p) => matchesQuery(`${p.name} ${p.stack} ${p.path}`))
+      .filter((p) => !p.pillar && matchesQuery(`${p.name} ${p.stack} ${p.path}`))
       .map((p) =>
         buildCard({
           title: p.name,
@@ -125,12 +150,12 @@ function renderRows() {
             kind: "local",
             title: p.name,
             target: p.path,
-            description: `Repositório local pronto para varredura IRIS, planejamento ZIOS, construção cirúrgica e auditoria Heimdall.`,
+            description: `Repositório local pronto para varredura IRIS, planejamento ZIOS, construção cirúrgica, ATENA QA, CHRONOS Doctor e auditoria Heimdall.`,
             badges: [p.stack, p.has_spec ? "PROJECT_SPEC.md" : "Sem SPEC ainda"],
           },
         }),
       );
-    renderRow("Projetos Locais na Máquina", "VSCODE · Hemera OS · Penta-Spec", cards);
+    renderRow("Demais Projetos Locais na Máquina", "VSCODE · MultiVerso IO", cards);
   }
 
   if (f === "all" || f === "github") {
@@ -320,6 +345,45 @@ document.getElementById("btnRollback").addEventListener("click", () =>
   }),
 );
 
+document.getElementById("btnDoctor").addEventListener("click", () =>
+  executeAction("CHRONOS Doctor", async () => {
+    const data = await apiJson("/api/hub/doctor", {
+      method: "POST",
+      body: JSON.stringify({ project: state.activeItem.target }),
+    });
+    state.modalCache.output = JSON.stringify(data, null, 2);
+    state.activeTab = "output";
+    renderModalTab();
+    setModalStatus(
+      `CHRONOS Doctor: Score ${data.health_score}/100 · ${data.critical_count} crítico(s), ${data.warning_count} aviso(s).`,
+      data.critical_count === 0 ? "ok" : "err",
+    );
+  }),
+);
+
+document.getElementById("btnQa").addEventListener("click", () =>
+  executeAction("ATENA QA", async () => {
+    const data = await apiJson("/api/hub/qa", {
+      method: "POST",
+      body: JSON.stringify({ project: state.activeItem.target }),
+    });
+    state.modalCache.output = JSON.stringify(data, null, 2);
+    state.activeTab = "output";
+    renderModalTab();
+    setModalStatus(data.summary || `ATENA QA: cobertura ${data.coverage_ratio_pct}%.`, "ok");
+  }),
+);
+
+document.getElementById("btnMemory").addEventListener("click", () =>
+  executeAction("MNEMOS Memória", async () => {
+    const data = await apiJson(`/api/hub/memory?project=${encodeURIComponent(state.activeItem.target)}`);
+    state.modalCache.output = JSON.stringify(data, null, 2);
+    state.activeTab = "output";
+    renderModalTab();
+    setModalStatus(`MNEMOS: ${(data.notes || []).length} decisão(ões)/lição(ões) registrada(s).`, "ok");
+  }),
+);
+
 document.getElementById("closeModalBtn").addEventListener("click", () => toolModal.classList.add("hidden"));
 toolModal.addEventListener("click", (e) => {
   if (e.target === toolModal) toolModal.classList.add("hidden");
@@ -349,27 +413,27 @@ searchInput.addEventListener("input", (e) => {
 document.getElementById("refreshBtn").addEventListener("click", () => loadAllData(true));
 
 document.getElementById("heroOpenHemera").addEventListener("click", () => {
-  const hemera = state.localProjects[0];
+  const hemera = state.localProjects.find((p) => p.layer_code === "product") || state.localProjects[0];
   if (hemera) {
     openModal({
       kind: "local",
       title: hemera.name,
       target: hemera.path,
-      description: "Ecossistema Educacional Hemera OS (Fases 1–6 · 100% Node.js/TypeScript + Aurora Glass).",
-      badges: [hemera.stack, "PROJECT_SPEC.md"],
+      description: hemera.role || "Ecossistema Educacional Hemera OS (Fases 1–7 · 100% Node.js/TypeScript + Aurora Glass).",
+      badges: [hemera.layer || "Runtime · Produto", hemera.stack, "PROJECT_SPEC.md"],
     });
   }
 });
 
 document.getElementById("heroAuditHemera").addEventListener("click", async () => {
-  const hemera = state.localProjects[0];
+  const hemera = state.localProjects.find((p) => p.layer_code === "product") || state.localProjects[0];
   if (!hemera) return;
   await openModal({
     kind: "local",
     title: hemera.name,
     target: hemera.path,
     description: "Executando Auditoria Estática Heimdall no Hemera OS...",
-    badges: [hemera.stack, "Heimdall 1-Clique"],
+    badges: [hemera.layer || "Runtime · Produto", hemera.stack, "Heimdall 1-Clique"],
   });
   document.getElementById("btnAudit").click();
 });

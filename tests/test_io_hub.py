@@ -6,10 +6,8 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 
 HUB_ROOT = Path(__file__).resolve().parent.parent
-ORCHESTRATOR = Path(r"C:\Users\Ian Santos\.gemini\antigravity\scratch\penta-spec-orchestrator")
-for p in (HUB_ROOT, ORCHESTRATOR):
-    if str(p) not in sys.path:
-        sys.path.insert(0, str(p))
+if str(HUB_ROOT) not in sys.path:
+    sys.path.insert(0, str(HUB_ROOT))
 
 import spec_scanner as core
 from server import create_hub_app, load_catalog_92
@@ -54,3 +52,23 @@ def test_io_hub_api_endpoints_and_static_audit():
         HUB_ROOT, ["index.html", "css/hub.css", "js/hub.js", "server.py"]
     )
     assert violations == []
+
+    # Separação oficial dos 4 pilares + novos agentes Control Plane (Doctor, QA, Memory)
+    arch = client.get("/api/hub/architecture")
+    assert arch.status_code == 200
+    arch_data = arch.json()
+    keys = [p["key"] for p in arch_data["pillars"]]
+    assert keys == ["pentaia", "hemera", "penta-spec-cli", "io_hub"]
+    assert all(p["has_architecture_doc"] is True for p in arch_data["pillars"])
+
+    doctor_resp = client.post("/api/hub/doctor", json={"project": str(HUB_ROOT)})
+    assert doctor_resp.status_code == 200
+    assert doctor_resp.json()["critical_count"] == 0
+
+    qa_resp = client.post("/api/hub/qa", json={"project": str(HUB_ROOT)})
+    assert qa_resp.status_code == 200
+    assert qa_resp.json()["source_files_count"] >= 1
+
+    mem_resp = client.get("/api/hub/memory", params={"project": str(HUB_ROOT)})
+    assert mem_resp.status_code == 200
+    assert "notes" in mem_resp.json()

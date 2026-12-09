@@ -20,35 +20,63 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 ORCHESTRATOR_DIR = Path(r"C:\Users\Ian Santos\Desktop\VSCODE\penta-spec-cli")
-if not ORCHESTRATOR_DIR.exists():
-    ORCHESTRATOR_DIR = Path(
-        r"C:\Users\Ian Santos\.gemini\antigravity\scratch\penta-spec-orchestrator"
-    )
-if str(ORCHESTRATOR_DIR) not in sys.path:
-    sys.path.insert(0, str(ORCHESTRATOR_DIR))
-
-import spec_scanner as core  # noqa: E402
+try:
+    import spec_scanner as core
+except ImportError:
+    if ORCHESTRATOR_DIR.is_dir() and str(ORCHESTRATOR_DIR) not in sys.path:
+        sys.path.insert(0, str(ORCHESTRATOR_DIR))
+    import spec_scanner as core  # noqa: E402
 
 HUB_DIR = Path(__file__).resolve().parent
 DATA_DIR = HUB_DIR / "data"
+PENTAIA_DIR = Path(r"C:\Users\Ian Santos\Desktop\VSCODE\MultiVerso IO\pentaia")
+HEMERA_DIR = Path(
+    r"C:\Users\Ian Santos\Downloads\hemera-react\hemera_workspace-main\hemera_workspace-main"
+)
 
 DEFAULT_SCAN_ROOTS = [
     Path(r"C:\Users\Ian Santos\Desktop\VSCODE"),
     Path(r"C:\Users\Ian Santos\Desktop\VSCODE\MultiVerso IO"),
 ]
 
-FEATURED_EXTRA_PATHS = [
-    (
-        "Hemera OS (Fases 1–6 · Node/TS)",
-        Path(
-            r"C:\Users\Ian Santos\Downloads\hemera-react\hemera_workspace-main\hemera_workspace-main"
-        ),
-    ),
-    (
-        "Penta-Spec Orchestrator CLI",
-        ORCHESTRATOR_DIR,
-    ),
+ECOSYSTEM_PILLARS: list[dict[str, Any]] = [
+    {
+        "key": "pentaia",
+        "name": "PentaIA (Runtime · IA & Experiência do Usuário)",
+        "layer": "Runtime · IA & Experiência",
+        "layer_code": "runtime-ai",
+        "role": "Cérebro compartilhado (Heimdall, IRIS :8003, TAS :8001, Mercúrio :8004, ZIOS :8002) que aprende com o usuário e delega auto-evolução de código ao AI Agent CLI.",
+        "path": PENTAIA_DIR,
+    },
+    {
+        "key": "hemera",
+        "name": "Hemera OS (Fases 1–7 · Produto Educacional)",
+        "layer": "Runtime · Produto",
+        "layer_code": "product",
+        "role": "AVA e Gestão Escolar 100% Node/TS + Aurora Glass (Turmas, Chamada, Diário, Horários, Média Ponderada, Carteirinha QR) consumindo a PentaIA via BFF Adapter.",
+        "path": HEMERA_DIR,
+    },
+    {
+        "key": "penta-spec-cli",
+        "name": "Penta-Spec AI Agent CLI (Motor de Código)",
+        "layer": "Build-Time · Código",
+        "layer_code": "dev-cli",
+        "role": "CLI headless global (penta-spec) com 7 agentes de engenharia (IRIS, ZIOS, Construtor, ATENA, Heimdall v2, MNEMOS, CHRONOS) que constroem e auditam código por você e pela PentaIA.",
+        "path": ORCHESTRATOR_DIR,
+    },
+    {
+        "key": "io_hub",
+        "name": "IO Hub (Control Plane · Vitrine Netflix)",
+        "layer": "Control Plane · Gestão",
+        "layer_code": "control-plane",
+        "role": "Painel visual único (:8888) para operar os 92 projetos, disparar o AI Agent CLI em 1 clique e acompanhar a saúde e evoluções do ecossistema.",
+        "path": HUB_DIR,
+    },
 ]
+
+
+class ProjectTargetPayload(BaseModel):
+    project: str
 
 
 class ScanPayload(BaseModel):
@@ -117,7 +145,15 @@ def discover_local_projects(extra_roots: list[Path] | None = None) -> list[dict[
     projects: list[dict[str, Any]] = []
     seen_paths: set[str] = set()
 
-    def register(name: str, folder: Path, featured: bool = False) -> None:
+    def register(
+        name: str,
+        folder: Path,
+        featured: bool = False,
+        layer: str = "Projeto Local",
+        layer_code: str = "local",
+        role: str = "",
+        pillar: bool = False,
+    ) -> None:
         resolved = str(folder.resolve())
         if resolved in seen_paths or not folder.is_dir():
             return
@@ -132,12 +168,24 @@ def discover_local_projects(extra_roots: list[Path] | None = None) -> list[dict[
                 "has_plan": (folder / "MVP_PLAN.md").exists(),
                 "has_git": (folder / ".git").exists(),
                 "featured": featured,
+                "pillar": pillar,
+                "layer": layer,
+                "layer_code": layer_code,
+                "role": role,
                 "source": "local",
             }
         )
 
-    for label, path in FEATURED_EXTRA_PATHS:
-        register(label, path, featured=True)
+    for pillar in ECOSYSTEM_PILLARS:
+        register(
+            pillar["name"],
+            pillar["path"],
+            featured=True,
+            layer=pillar["layer"],
+            layer_code=pillar["layer_code"],
+            role=pillar["role"],
+            pillar=True,
+        )
 
     roots = extra_roots if extra_roots is not None else DEFAULT_SCAN_ROOTS
     for root in roots:
@@ -352,6 +400,64 @@ def create_hub_app() -> FastAPI:
     def run_rollback(req: RollbackPayload) -> dict[str, Any]:
         try:
             return core.restore_task_backup(Path(req.project).resolve(), req.task)
+        except Exception as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    @app.get("/api/hub/architecture")
+    def get_architecture() -> dict[str, Any]:
+        evo_registry = PENTAIA_DIR / "sandbox" / "runtime" / "evolutions" / "registry.json"
+        evolutions: list[dict[str, Any]] = []
+        if evo_registry.exists():
+            try:
+                evolutions = json.loads(evo_registry.read_text(encoding="utf-8"))
+            except json.JSONDecodeError:
+                evolutions = []
+        return {
+            "rule": "PentaIA cuida do software e experiencia do usuario (Runtime); AI Agent CLI (penta-spec-cli) cuida do codigo e auto-evolucao segura (Build-Time); Produtos entregam dominio; IO Hub governa tudo.",
+            "pillars": [
+                {
+                    "key": p["key"],
+                    "name": p["name"],
+                    "layer": p["layer"],
+                    "layer_code": p["layer_code"],
+                    "role": p["role"],
+                    "path": str(p["path"]),
+                    "exists": p["path"].is_dir(),
+                    "has_architecture_doc": (p["path"] / "ECOSYSTEM_ARCHITECTURE.md").exists(),
+                }
+                for p in ECOSYSTEM_PILLARS
+            ],
+            "pentaia_evolutions_count": len(evolutions),
+            "pentaia_evolutions": evolutions[:20],
+        }
+
+    @app.post("/api/hub/doctor")
+    def run_doctor(req: ProjectTargetPayload) -> dict[str, Any]:
+        try:
+            root = Path(req.project).resolve()
+            if not root.exists() or not root.is_dir():
+                raise FileNotFoundError(f"Diretório não encontrado: {root}")
+            return core.run_project_doctor(root).model_dump()
+        except Exception as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    @app.post("/api/hub/qa")
+    def run_qa(req: ProjectTargetPayload) -> dict[str, Any]:
+        try:
+            root = Path(req.project).resolve()
+            if not root.exists() or not root.is_dir():
+                raise FileNotFoundError(f"Diretório não encontrado: {root}")
+            return core.analyze_qa_coverage(root).model_dump()
+        except Exception as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    @app.get("/api/hub/memory")
+    def get_memory(project: str = Query(...)) -> dict[str, Any]:
+        try:
+            root = Path(project).resolve()
+            if not root.exists() or not root.is_dir():
+                raise FileNotFoundError(f"Diretório não encontrado: {root}")
+            return core.load_project_memory(root)
         except Exception as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
 
